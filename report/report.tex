@@ -1,0 +1,71 @@
+% EEL 4930 Project 5 report, IEEE conference format (IEEEtran).
+% Build: pdflatex report.tex && pdflatex report.tex
+% Every number is taken from ../results/summary.md, which scripts/summarize.py builds from the raw logs.
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{textcomp}
+\usepackage{url}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\x}{$\times$}
+
+\begin{document}
+
+\title{Fused Attention on the NVIDIA L4:\\ From Three Kernels to One}
+
+\author{\IEEEauthorblockN{Liuyao Dai, Zhonghao Chen, and Hao Qi}
+\IEEEauthorblockA{Department of Electrical and Computer Engineering, University of Florida, Gainesville, FL, USA\\
+EEL 4930 Project 5, Fall 2026}}
+
+\maketitle
+
+\begin{abstract}
+We implement scaled dot-product attention, the core operation of Transformer models, on one NVIDIA L4 GPU. We take
+it from the standard three-kernel algorithm to a single fused kernel that computes the softmax online and never stores
+the $N\times N$ score matrix. A CPU FP64 reference checks every version on seven shapes and two seeds: 98 checks pass,
+with a largest relative $L_2$ error of $1.5\times10^{-6}$ against a tolerance of $10^{-4}$. compute-sanitizer reports
+no errors, and an injected bug makes the check fail. At a batch of 2 with 8 heads, sequence length 4096 and head
+dimension 64 (68.7~GFLOP), the final version runs in 9.50~ms against 126.3~ms for the baseline. That is a
+13.3\x{} kernel speedup (7.2~TFLOP/s), and 142\x{} end to end against an 8-thread CPU reference. Fusion cuts DRAM
+traffic per call from 637~MB to 16.8~MB. Nsight Compute then shows the fused kernel limited by shared-memory latency at
+an occupancy capped by registers. Two attempts, register micro-tiles and higher occupancy, were slower, and a third
+moved a stall without saving time; we report why. Splitting the heads over two L4s scales at 90--101\%.
+\end{abstract}
+
+\begin{IEEEkeywords}
+GPU, CUDA, attention, kernel fusion, online softmax, roofline, occupancy, Nsight Compute
+\end{IEEEkeywords}
+
+% Each section is its own file so that each group member commits the sections they led.
+% \InputIfFileExists lets the report compile at every intermediate commit.
+\InputIfFileExists{sections/01-application.tex}{}{}
+\InputIfFileExists{sections/02-correctness.tex}{}{}
+\InputIfFileExists{sections/03-optimizations.tex}{}{}
+\InputIfFileExists{sections/04-end-to-end.tex}{}{}
+\InputIfFileExists{sections/05-analysis.tex}{}{}
+\InputIfFileExists{sections/06-multigpu.tex}{}{}
+\InputIfFileExists{sections/07-conclusion.tex}{}{}
+\InputIfFileExists{sections/contributions.tex}{}{}
+
+\section*{AI Disclosure}
+\InputIfFileExists{sections/ai-liuyao.tex}{}{}
+\InputIfFileExists{sections/ai-zhonghao.tex}{}{}
+\InputIfFileExists{sections/ai-haoqi.tex}{}{}
+
+\begin{thebibliography}{00}
+\bibitem{vaswani2017} A. Vaswani \emph{et al.}, ``Attention is all you need,'' in \emph{Proc. Advances in Neural
+Information Processing Systems (NeurIPS)}, 2017.
+\bibitem{milakov2018} M. Milakov and N. Gimelshein, ``Online normalizer calculation for softmax,''
+arXiv:1805.02867, 2018.
+\bibitem{dao2022} T. Dao, D. Y. Fu, S. Ermon, A. Rudra, and C. R\'e, ``FlashAttention: Fast and memory-efficient exact
+attention with IO-awareness,'' in \emph{Proc. NeurIPS}, 2022, arXiv:2205.14135.
+\bibitem{pmpp} W. W. Hwu, D. B. Kirk, and I. El Hajj, \emph{Programming Massively Parallel Processors: A Hands-on
+Approach}, 4th ed. Cambridge, MA, USA: Morgan Kaufmann, 2022.
+\bibitem{l4} NVIDIA, ``NVIDIA L4 Tensor Core GPU datasheet,'' 2023. (300~GB/s memory bandwidth, 30.3~TFLOP/s FP32.)
+\end{thebibliography}
+
+\end{document}

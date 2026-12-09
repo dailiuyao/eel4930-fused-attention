@@ -1,0 +1,26 @@
+========= COMPUTE-SANITIZER
+DEVICE name="NVIDIA L4" cc=8.9 sms=58 l2_bytes=50331648 global_mem_gb=22.0 runtime=13020 driver=13020 visible_devices=1
+CONFIG B=1 H=2 N=777 d=40 seed=1 reps=1 warmup=0 check=cpu_fp64 tol=1.0e-04 cpu_threads=8 gflop=0.193
+REFERENCE cpu_ms=10.1 threads=8 precision=fp64
+RESULT version=v0 rel_l2=5.754e-07 max_abs=3.061e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v0 median_ms=88.7511 p25_ms=88.7511 p75_ms=88.7511 min_ms=88.7511 max_ms=88.7511 reps=1 gflops=2.2
+STAGE version=v0 stage=scores median_ms=40.5166
+STAGE version=v0 stage=softmax median_ms=1.8534
+STAGE version=v0 stage=pv median_ms=46.0483
+RESULT version=v1 rel_l2=5.754e-07 max_abs=3.061e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v1 median_ms=26.2502 p25_ms=26.2502 p75_ms=26.2502 min_ms=26.2502 max_ms=26.2502 reps=1 gflops=7.4
+STAGE version=v1 stage=scores median_ms=12.0146
+STAGE version=v1 stage=softmax median_ms=1.8780
+STAGE version=v1 stage=pv median_ms=12.6157
+RESULT version=v2 rel_l2=7.008e-07 max_abs=5.107e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v2 median_ms=14.4545 p25_ms=14.4545 p75_ms=14.4545 min_ms=14.4545 max_ms=14.4545 reps=1 gflops=13.4
+RESULT version=v3 rel_l2=5.746e-07 max_abs=4.428e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v3 median_ms=8.2584 p25_ms=8.2584 p75_ms=8.2584 min_ms=8.2584 max_ms=8.2584 reps=1 gflops=23.4
+RESULT version=v4 rel_l2=5.759e-07 max_abs=4.428e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v4 median_ms=8.7634 p25_ms=8.7634 p75_ms=8.7634 min_ms=8.7634 max_ms=8.7634 reps=1 gflops=22.0
+RESULT version=v5 rel_l2=6.775e-07 max_abs=4.852e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v5 median_ms=14.0608 p25_ms=14.0608 p75_ms=14.0608 min_ms=14.0608 max_ms=14.0608 reps=1 gflops=13.7
+RESULT version=v6 rel_l2=6.775e-07 max_abs=4.852e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v6 median_ms=14.0872 p25_ms=14.0872 p75_ms=14.0872 min_ms=14.0872 max_ms=14.0872 reps=1 gflops=13.7
+DONE all_checks=PASS
+========= ERROR SUMMARY: 0 errors

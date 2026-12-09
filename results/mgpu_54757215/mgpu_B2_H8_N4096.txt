@@ -1,0 +1,16 @@
+DEVICE name="NVIDIA L4" cc=8.9 sms=58 l2_bytes=50331648 global_mem_gb=22.0 runtime=13020 driver=13020 visible_devices=2
+CONFIG B=2 H=8 N=4096 d=64 seed=1 reps=20 warmup=3 check=cpu_fp64 tol=1.0e-04 cpu_threads=8 gflop=68.719
+REFERENCE cpu_ms=1481.4 threads=8 precision=fp64
+RESULT version=v2 rel_l2=1.489e-06 max_abs=7.793e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v2 median_ms=9.4100 p25_ms=9.2569 p75_ms=9.4436 min_ms=7.6277 max_ms=9.4648 reps=20 gflops=7302.8
+RESULT version=v6 rel_l2=1.469e-06 max_abs=8.091e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v6 median_ms=9.4346 p25_ms=9.3701 p75_ms=9.4958 min_ms=9.2138 max_ms=9.5140 reps=20 gflops=7283.8
+MGPU_RESULT version=v2 gpus=1 rel_l2=1.489e-06 max_abs=7.793e-07 tol=1.0e-04 check=PASS
+MGPU version=v2 gpus=1 heads=16 kernel_ms_median=9.0068 kernel_ms_p25=8.9140 kernel_ms_p75=9.1086 wall_kernel_ms_median=9.0125 e2e_ms_median=11.5566 e2e_ms_p25=11.4435 e2e_ms_p75=11.6215 reps=20
+MGPU_RESULT version=v2 gpus=2 rel_l2=1.489e-06 max_abs=7.793e-07 tol=1.0e-04 check=PASS
+MGPU version=v2 gpus=2 heads=16 kernel_ms_median=4.7006 kernel_ms_p25=4.5998 kernel_ms_p75=4.8488 wall_kernel_ms_median=4.7089 e2e_ms_median=5.9816 e2e_ms_p25=5.9360 e2e_ms_p75=6.1305 reps=20
+MGPU_RESULT version=v6 gpus=1 rel_l2=1.469e-06 max_abs=8.091e-07 tol=1.0e-04 check=PASS
+MGPU version=v6 gpus=1 heads=16 kernel_ms_median=9.0113 kernel_ms_p25=8.9482 kernel_ms_p75=9.1379 wall_kernel_ms_median=9.0195 e2e_ms_median=11.5590 e2e_ms_p25=11.4791 e2e_ms_p75=11.6749 reps=20
+MGPU_RESULT version=v6 gpus=2 rel_l2=1.469e-06 max_abs=8.091e-07 tol=1.0e-04 check=PASS
+MGPU version=v6 gpus=2 heads=16 kernel_ms_median=4.9982 kernel_ms_p25=4.6108 kernel_ms_p75=5.0631 wall_kernel_ms_median=5.0086 e2e_ms_median=6.3161 e2e_ms_p25=5.8844 e2e_ms_p75=6.3452 reps=20
+DONE all_checks=PASS

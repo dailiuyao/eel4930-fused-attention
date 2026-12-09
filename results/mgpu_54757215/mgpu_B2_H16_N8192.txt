@@ -1,0 +1,6 @@
+DEVICE name="NVIDIA L4" cc=8.9 sms=58 l2_bytes=50331648 global_mem_gb=22.0 runtime=13020 driver=13020 visible_devices=2
+CONFIG B=2 H=16 N=8192 d=64 seed=1 reps=10 warmup=2 check=none tol=1.0e-04 cpu_threads=8 gflop=549.756
+TIME version=v5 median_ms=72.2294 p25_ms=71.9442 p75_ms=73.7251 min_ms=71.7773 max_ms=75.4147 reps=10 gflops=7611.2
+MGPU version=v5 gpus=1 heads=32 kernel_ms_median=71.8724 kernel_ms_p25=71.5083 kernel_ms_p75=72.6745 wall_kernel_ms_median=71.8789 e2e_ms_median=80.6276 e2e_ms_p25=79.6198 e2e_ms_p75=81.3420 reps=10
+MGPU version=v5 gpus=2 heads=32 kernel_ms_median=35.5631 kernel_ms_p25=35.5013 kernel_ms_p75=35.6132 wall_kernel_ms_median=35.5756 e2e_ms_median=40.8399 e2e_ms_p25=40.6570 e2e_ms_p75=41.0719 reps=10
+DONE all_checks=skipped

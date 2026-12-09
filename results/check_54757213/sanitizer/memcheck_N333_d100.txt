@@ -1,0 +1,26 @@
+========= COMPUTE-SANITIZER
+DEVICE name="NVIDIA L4" cc=8.9 sms=58 l2_bytes=50331648 global_mem_gb=22.0 runtime=13020 driver=13020 visible_devices=1
+CONFIG B=1 H=2 N=333 d=100 seed=1 reps=1 warmup=0 check=cpu_fp64 tol=1.0e-04 cpu_threads=8 gflop=0.089
+REFERENCE cpu_ms=19.8 threads=8 precision=fp64
+RESULT version=v0 rel_l2=4.921e-07 max_abs=3.644e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v0 median_ms=38.6335 p25_ms=38.6335 p75_ms=38.6335 min_ms=38.6335 max_ms=38.6335 reps=1 gflops=2.3
+STAGE version=v0 stage=scores median_ms=17.7603
+STAGE version=v0 stage=softmax median_ms=0.3717
+STAGE version=v0 stage=pv median_ms=20.2793
+RESULT version=v1 rel_l2=4.921e-07 max_abs=3.644e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v1 median_ms=10.8964 p25_ms=10.8964 p75_ms=10.8964 min_ms=10.8964 max_ms=10.8964 reps=1 gflops=8.1
+STAGE version=v1 stage=scores median_ms=5.0657
+STAGE version=v1 stage=softmax median_ms=0.3771
+STAGE version=v1 stage=pv median_ms=5.3514
+RESULT version=v2 rel_l2=5.773e-07 max_abs=6.765e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v2 median_ms=12.6218 p25_ms=12.6218 p75_ms=12.6218 min_ms=12.6218 max_ms=12.6218 reps=1 gflops=7.0
+RESULT version=v3 rel_l2=5.151e-07 max_abs=6.072e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v3 median_ms=7.2662 p25_ms=7.2662 p75_ms=7.2662 min_ms=7.2662 max_ms=7.2662 reps=1 gflops=12.2
+RESULT version=v4 rel_l2=5.166e-07 max_abs=6.072e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v4 median_ms=5.9902 p25_ms=5.9902 p75_ms=5.9902 min_ms=5.9902 max_ms=5.9902 reps=1 gflops=14.8
+RESULT version=v5 rel_l2=4.602e-07 max_abs=4.439e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v5 median_ms=12.6423 p25_ms=12.6423 p75_ms=12.6423 min_ms=12.6423 max_ms=12.6423 reps=1 gflops=7.0
+RESULT version=v6 rel_l2=5.151e-07 max_abs=6.072e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v6 median_ms=7.2747 p25_ms=7.2747 p75_ms=7.2747 min_ms=7.2747 max_ms=7.2747 reps=1 gflops=12.2
+DONE all_checks=PASS
+========= ERROR SUMMARY: 0 errors

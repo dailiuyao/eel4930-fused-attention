@@ -1,0 +1,37 @@
+% ======================================================================================
+\section{Application and Baseline}
+
+\subsection{Attention, and Why a GPU}
+Attention is the core of every Transformer, whether BERT, GPT or ViT~\cite{vaswani2017}. For each head of a batch it
+computes
+\begin{equation}
+O = \mathrm{softmax}\!\left(QK^\top/\sqrt{d}\right)V,
+\end{equation}
+where $Q$, $K$, $V$ and $O$ are $N\times d$ matrices: $N$ is the sequence length and $d$ the head dimension. Each head
+costs two $N\times N\times d$ products, $4N^2d$ FLOPs. Our timing size has batch $B=2$, $H=8$ heads, $N=4096$ and
+$d=64$ (the BERT/GPT-2 head dimension), which is 68.7~GFLOP per call. Every (head, query row) pair is independent, and
+within a row every key is independent until the softmax sums them. That is millions of independent dot products,
+which suits a GPU. The textbook implementation is still slow on a GPU, because it writes the $N\times N$ score matrix
+to memory and reads it back: 1.07~GB at our timing size. We follow the course's path: name that bottleneck, change
+how data moves (fuse the three steps and compute the softmax online, as FlashAttention does~\cite{dao2022}), and
+measure.
+
+\subsection{Baseline (v0)}
+The declared reference for every kernel speedup is the standard algorithm (Algorithm~0 of~\cite{dao2022}), as three
+kernels:
+\begin{enumerate}
+\item $S=QK^\top/\sqrt{d}$, one thread per score, written to global memory;
+\item an in-place row softmax, one block per row, with warp-shuffle reductions;
+\item $O=PV$, one thread per output element.
+\end{enumerate}
+It is a direct port in the style of Chapter~3~\cite{pmpp}, not a deliberately slow one: the softmax already uses the
+course's reduction technique.
+
+\subsection{Reference and Setup}
+The CPU reference runs the same algorithm in double precision, subtracts the row maximum before \code{exp}, and is
+parallelized over rows with OpenMP. Before any GPU run we checked it against an independent NumPy implementation on
+five shapes, to within $10^{-15}$. Inputs are standard-normal values from a seeded generator (splitmix64 and
+Box--Muller); the size and seed are read at run time. The GPU kernels store and compute in FP32. We compile with
+\code{-O3 -arch=sm\_89 -lineinfo} and no fast-math, using CUDA~13.2.1 and gcc~14.2.0. All runs use one NVIDIA L4
+(58~SMs, 48~MB L2, 24~GB) on HiPerGator's \code{hpg-turin} partition.
+

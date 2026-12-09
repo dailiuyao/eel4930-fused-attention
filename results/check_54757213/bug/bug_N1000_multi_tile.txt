@@ -1,0 +1,8 @@
+DEVICE name="NVIDIA L4" cc=8.9 sms=58 l2_bytes=50331648 global_mem_gb=22.0 runtime=13020 driver=13020 visible_devices=1
+CONFIG B=2 H=3 N=1000 d=64 seed=1 reps=1 warmup=0 check=cpu_fp64 tol=1.0e-04 cpu_threads=8 gflop=1.536
+REFERENCE cpu_ms=70.6 threads=8 precision=fp64
+RESULT version=v3 rel_l2=8.290e-01 max_abs=9.410e-01 nonfinite=0 tol=1.0e-04 check=FAIL
+TIME version=v3 median_ms=0.2640 p25_ms=0.2640 p75_ms=0.2640 min_ms=0.2640 max_ms=0.2640 reps=1 gflops=5818.9
+RESULT version=v4 rel_l2=9.151e-01 max_abs=9.867e-01 nonfinite=0 tol=1.0e-04 check=FAIL
+TIME version=v4 median_ms=0.2652 p25_ms=0.2652 p75_ms=0.2652 min_ms=0.2652 max_ms=0.2652 reps=1 gflops=5791.5
+DONE all_checks=FAIL

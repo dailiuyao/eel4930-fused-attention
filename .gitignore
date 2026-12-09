@@ -1,0 +1,13 @@
+# Build outputs (the Makefile builds these; never commit binaries)
+attn
+attn_bug
+*.o
+# Python and editor/OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+# LaTeX intermediates in report/ (report.pdf is committed; results/*.out are Slurm logs and are kept)
+report/*.aux
+report/*.log
+report/*.out
+report/*.synctex.gz

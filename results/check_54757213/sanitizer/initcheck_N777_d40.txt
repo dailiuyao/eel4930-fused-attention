@@ -1,0 +1,26 @@
+========= COMPUTE-SANITIZER
+DEVICE name="NVIDIA L4" cc=8.9 sms=58 l2_bytes=50331648 global_mem_gb=22.0 runtime=13020 driver=13020 visible_devices=1
+CONFIG B=1 H=2 N=777 d=40 seed=1 reps=1 warmup=0 check=cpu_fp64 tol=1.0e-04 cpu_threads=8 gflop=0.193
+REFERENCE cpu_ms=29.7 threads=8 precision=fp64
+RESULT version=v0 rel_l2=5.754e-07 max_abs=3.061e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v0 median_ms=46.5531 p25_ms=46.5531 p75_ms=46.5531 min_ms=46.5531 max_ms=46.5531 reps=1 gflops=4.1
+STAGE version=v0 stage=scores median_ms=21.8501
+STAGE version=v0 stage=softmax median_ms=1.4039
+STAGE version=v0 stage=pv median_ms=24.2659
+RESULT version=v1 rel_l2=5.754e-07 max_abs=3.061e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v1 median_ms=5.4177 p25_ms=5.4177 p75_ms=5.4177 min_ms=5.4177 max_ms=5.4177 reps=1 gflops=35.7
+STAGE version=v1 stage=scores median_ms=1.9969
+STAGE version=v1 stage=softmax median_ms=1.5011
+STAGE version=v1 stage=pv median_ms=1.9374
+RESULT version=v2 rel_l2=7.008e-07 max_abs=5.107e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v2 median_ms=2.8004 p25_ms=2.8004 p75_ms=2.8004 min_ms=2.8004 max_ms=2.8004 reps=1 gflops=69.0
+RESULT version=v3 rel_l2=5.746e-07 max_abs=4.428e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v3 median_ms=1.6494 p25_ms=1.6494 p75_ms=1.6494 min_ms=1.6494 max_ms=1.6494 reps=1 gflops=117.1
+RESULT version=v4 rel_l2=5.759e-07 max_abs=4.428e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v4 median_ms=1.6424 p25_ms=1.6424 p75_ms=1.6424 min_ms=1.6424 max_ms=1.6424 reps=1 gflops=117.6
+RESULT version=v5 rel_l2=6.775e-07 max_abs=4.852e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v5 median_ms=2.7689 p25_ms=2.7689 p75_ms=2.7689 min_ms=2.7689 max_ms=2.7689 reps=1 gflops=69.8
+RESULT version=v6 rel_l2=6.775e-07 max_abs=4.852e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v6 median_ms=2.4197 p25_ms=2.4197 p75_ms=2.4197 min_ms=2.4197 max_ms=2.4197 reps=1 gflops=79.8
+DONE all_checks=PASS
+========= ERROR SUMMARY: 0 errors

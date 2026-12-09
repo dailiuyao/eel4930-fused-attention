@@ -1,0 +1,31 @@
+job 54757213 on c0604a-s13.ufhpc, Tue Dec  8 09:18:58 PM EST 2026
+partition hpg-turin, account eel4930, cpus/task 8
+CUDA_VISIBLE_DEVICES=0
+
+Currently Loaded Modules:
+  1) cuda/13.2.1   2) gcc/14.2.0
+
+ 
+
+Cuda compilation tools, release 13.2, V13.2.78
+Build cuda_13.2.r13.2/compiler.37668154_0
+index, name, pci.bus_id, driver_version, memory.total [MiB], power.limit [W], clocks.max.sm [MHz], clocks.max.memory [MHz]
+0, NVIDIA L4, 00000000:81:00.0, 580.178.04, 23034 MiB, 72.00 W, 2040 MHz, 6251 MHz
+	[4mGPU0	NIC0	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NODE	72-75,80-82	3		N/A
+NIC0	NODE	 X 				
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+
+NIC Legend:
+
+  NIC0: mlx5_0
+

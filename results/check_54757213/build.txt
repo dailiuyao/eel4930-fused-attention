@@ -1,0 +1,4 @@
+make: Entering directory '/tmp/p5.cyWjJz'
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Xcompiler -fopenmp src/main.cu src/unfused.cu src/fused.cu src/registry.cu src/reference.cpp -o attn
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Xcompiler -fopenmp -DINJECT_BUG src/main.cu src/unfused.cu src/fused.cu src/registry.cu src/reference.cpp -o attn_bug
+make: Leaving directory '/tmp/p5.cyWjJz'

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project 5 Proposal — Fused Attention on the NVIDIA L4</title>
+<style>
+  @page { size: Letter; margin: 0.45in 0.6in; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 8.9pt; line-height: 1.28; color: #191919; margin: 0; }
+  h1 { font-size: 13.5pt; margin: 0 0 2pt 0; }
+  .meta { color: #444; font-size: 8.5pt; border-bottom: 0.7pt solid #999; padding-bottom: 4pt; margin-bottom: 5pt; }
+  h2 { font-size: 9.8pt; color: #0b2a6f; margin: 5pt 0 1.5pt 0; }
+  p { margin: 0 0 4pt 0; }
+  ul { margin: 0 0 4pt 0; padding-left: 14pt; }
+  li { margin: 0 0 1.5pt 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.3pt; margin: 2pt 0 4pt 0; }
+  th, td { border: 0.5pt solid #b5b5b5; padding: 1.5pt 4pt; text-align: left; vertical-align: top; }
+  th { background: #e9edf5; }
+  code { font-family: Menlo, monospace; font-size: 8.1pt; }
+</style>
+</head>
+<body>
+<h1>Project 5 Proposal: Fused Attention on the NVIDIA L4</h1>
+<div class="meta">EEL 4930 · Liuyao Dai, Zhonghao Chen, Hao Qi · AI/ML workload · target GPU: one NVIDIA L4 on HiPerGator (sm_89)</div>
+
+<h2>Application</h2>
+<p>We will implement scaled dot-product attention, <code>O = softmax(Q Kᵀ / √d) V</code>, for every head of a batch.
+This is the operation at the core of Transformer models (BERT, GPT, ViT). One head costs 4N²d FLOPs. At our target
+size, a batch of 2 with 8 heads, sequence length N = 4096 and head dimension d = 64, that is 68.7 GFLOP. Every query row
+is independent, which makes the work massively data-parallel, and the two matrix products are the GPU's strongest case.
+The standard implementation writes the N × N score matrix to global memory and reads it back (1.07 GB at the target
+size), so we expect it to be limited by memory traffic rather than arithmetic.</p>
+
+<h2>What we surveyed</h2>
+<ul>
+<li>Vaswani et al. 2017 (the Transformer).</li>
+<li>Milakov and Gimelshein 2018, which computes the softmax normalizer in one pass with a running maximum.</li>
+<li>Dao et al. 2022, FlashAttention: tile Q, K and V into on-chip memory, fuse the three steps, and never store the
+N × N matrix. On GPT-2 they report up to 7.6× over PyTorch and 9× fewer HBM accesses.</li>
+<li>PMPP chapters 3–6 for tiling, coalescing, thread coarsening and occupancy.</li>
+</ul>
+<p>We will write our own FP32 CUDA kernels. FlashAttention and cuBLAS serve as reading, not as code.</p>
+
+<h2>Baseline and reference</h2>
+<p>The <b>baseline</b> is the standard three-kernel algorithm, which will be the declared reference for kernel speedups:
+<code>S = QKᵀ/√d</code> to global memory, a row softmax, then <code>O = PV</code>. Each kernel is a direct Chapter 3
+port, with one thread per output element and one block per softmax row.</p>
+<p>The <b>CPU reference</b> runs the same algorithm in FP64 with a max-subtracted softmax, multithreaded with OpenMP.
+Inputs are N(0,1) values from a seeded generator; size and seed are read at run time.</p>
+
+<h2>Correctness check</h2>
+<p>We will check the relative L2 error of the whole output against the FP64 reference, with tolerance 1e-4 (FP32 unit
+roundoff 6e-8, accumulated over d and N terms), to be confirmed against the baseline's measured error.</p>
+<ul>
+<li>At least 5 shapes, including N not a multiple of any tile (17, 777, 1000, 1531), d ∈ {32, 40, 64, 128}, and N = 1.</li>
+<li>Two seeds per shape.</li>
+<li>compute-sanitizer memcheck and racecheck on ragged sizes.</li>
+<li>One deliberately injected bug, to show the check fails.</li>
+</ul>
+
+<h2>Planned optimizations (one change at a time, each with a hypothesis)</h2>
+<table>
+<tr><th>step</th><th>change</th><th>hypothesis</th><th>evidence we will collect</th></tr>
+<tr><td>1</td><td>Shared-memory tiling of QKᵀ and PV (Ch. 5)</td><td>The naive products issue two global loads per FMA; 16 × 16 tiles cut that 16×.</td><td>per-kernel times; ncu load throughput and stall reasons</td></tr>
+<tr><td>2</td><td>Fuse the three kernels with an online softmax</td><td>After tiling, the N² round trips through DRAM dominate; fusion removes them.</td><td>ncu DRAM bytes before and after; memory use O(N²) → O(Nd)</td></tr>
+<tr><td>3</td><td>Thread coarsening: register micro-tiles in the fused kernel (Ch. 6)</td><td>Each value loaded from shared memory is reused several times, so fewer loads per FMA.</td><td>FMAs per shared-memory load; MIO stalls</td></tr>
+<tr><td>4</td><td>Occupancy: tile sizes and shared memory per block (Ch. 4)</td><td>A large shared-memory footprint limits blocks per SM and latency hiding.</td><td>theoretical and achieved occupancy; time</td></tr>
+<tr><td>5</td><td>As the profile suggests (e.g., instruction-level parallelism)</td><td>Chosen from the top ncu stall reason.</td><td>stall reasons before and after</td></tr>
+</table>
+
+<h2>Expected results</h2>
+<ul>
+<li>A kernel speedup of at least 4× over the baseline at N = 4096.</li>
+<li>The fused kernel moving from memory-bound to on-chip-bound, at a sizeable fraction of the 30.3 TFLOP/s FP32 peak.</li>
+<li>An end-to-end speedup, including host-device copies, limited by the PCIe copies (Amdahl).</li>
+</ul>
+<p>We will measure with CUDA events: warm-up, then at least 10 runs, reporting the median and spread, on the same GPU
+in the same job.</p>
+<p><b>Stretch:</b> split the heads across two L4 GPUs and report strong-scaling efficiency and the share of time spent
+on communication.</p>
+
+<h2>Division of work</h2>
+<p>[To be completed by the group: who owns the baseline and check, which optimizations, the profiling, and the report.
+Each member signs their part in the log, and someone other than the author re-runs each part from the README.]</p>
+</body>
+</html>

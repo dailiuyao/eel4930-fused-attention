@@ -1,0 +1,21 @@
+========= COMPUTE-SANITIZER
+DEVICE name="NVIDIA L4" cc=8.9 sms=58 l2_bytes=50331648 global_mem_gb=22.0 runtime=13020 driver=13020 visible_devices=1
+CONFIG B=1 H=1 N=200 d=40 seed=1 reps=1 warmup=0 check=cpu_fp64 tol=1.0e-04 cpu_threads=8 gflop=0.006
+REFERENCE cpu_ms=5.6 threads=8 precision=fp64
+RESULT version=v1 rel_l2=3.298e-07 max_abs=3.660e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v1 median_ms=439.4383 p25_ms=439.4383 p75_ms=439.4383 min_ms=439.4383 max_ms=439.4383 reps=1 gflops=0.0
+STAGE version=v1 stage=scores median_ms=157.0303
+STAGE version=v1 stage=softmax median_ms=70.5290
+STAGE version=v1 stage=pv median_ms=213.1896
+RESULT version=v2 rel_l2=3.882e-07 max_abs=4.068e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v2 median_ms=230.1090 p25_ms=230.1090 p75_ms=230.1090 min_ms=230.1090 max_ms=230.1090 reps=1 gflops=0.0
+RESULT version=v3 rel_l2=3.306e-07 max_abs=3.908e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v3 median_ms=414.9832 p25_ms=414.9832 p75_ms=414.9832 min_ms=414.9832 max_ms=414.9832 reps=1 gflops=0.0
+RESULT version=v4 rel_l2=3.335e-07 max_abs=3.770e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v4 median_ms=403.7028 p25_ms=403.7028 p75_ms=403.7028 min_ms=403.7028 max_ms=403.7028 reps=1 gflops=0.0
+RESULT version=v5 rel_l2=3.551e-07 max_abs=2.616e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v5 median_ms=231.7066 p25_ms=231.7066 p75_ms=231.7066 min_ms=231.7066 max_ms=231.7066 reps=1 gflops=0.0
+RESULT version=v6 rel_l2=3.551e-07 max_abs=2.616e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v6 median_ms=237.5414 p25_ms=237.5414 p75_ms=237.5414 min_ms=237.5414 max_ms=237.5414 reps=1 gflops=0.0
+DONE all_checks=PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

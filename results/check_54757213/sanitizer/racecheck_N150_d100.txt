@@ -1,0 +1,8 @@
+========= COMPUTE-SANITIZER
+DEVICE name="NVIDIA L4" cc=8.9 sms=58 l2_bytes=50331648 global_mem_gb=22.0 runtime=13020 driver=13020 visible_devices=1
+CONFIG B=1 H=1 N=150 d=100 seed=1 reps=1 warmup=0 check=cpu_fp64 tol=1.0e-04 cpu_threads=8 gflop=0.009
+REFERENCE cpu_ms=5.8 threads=8 precision=fp64
+RESULT version=v6 rel_l2=4.242e-07 max_abs=7.718e-07 nonfinite=0 tol=1.0e-04 check=PASS
+TIME version=v6 median_ms=534.2208 p25_ms=534.2208 p75_ms=534.2208 min_ms=534.2208 max_ms=534.2208 reps=1 gflops=0.0
+DONE all_checks=PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

@@ -1,0 +1,18 @@
+MGPU_RESULT version=v5 gpus=1 rel_l2=1.047e-06 max_abs=5.265e-07 tol=1.0e-04 check=PASS
+MGPU version=v5 gpus=1 heads=15 kernel_ms_median=2.3049 kernel_ms_p25=2.2877 kernel_ms_p75=2.3198 wall_kernel_ms_median=2.3105 e2e_ms_median=3.5089 e2e_ms_p25=3.4741 e2e_ms_p75=3.5248 reps=20
+MGPU_RESULT version=v5 gpus=2 rel_l2=1.047e-06 max_abs=5.265e-07 tol=1.0e-04 check=PASS
+MGPU version=v5 gpus=2 heads=15 kernel_ms_median=1.1610 kernel_ms_p25=1.1594 kernel_ms_p75=1.1803 wall_kernel_ms_median=1.1681 e2e_ms_median=1.8061 e2e_ms_p25=1.8039 e2e_ms_p75=1.8290 reps=20
+DONE all_checks=PASS
+MGPU version=v5 gpus=1 heads=32 kernel_ms_median=71.8724 kernel_ms_p25=71.5083 kernel_ms_p75=72.6745 wall_kernel_ms_median=71.8789 e2e_ms_median=80.6276 e2e_ms_p25=79.6198 e2e_ms_p75=81.3420 reps=10
+MGPU version=v5 gpus=2 heads=32 kernel_ms_median=35.5631 kernel_ms_p25=35.5013 kernel_ms_p75=35.6132 wall_kernel_ms_median=35.5756 e2e_ms_median=40.8399 e2e_ms_p25=40.6570 e2e_ms_p75=41.0719 reps=10
+DONE all_checks=skipped
+MGPU_RESULT version=v2 gpus=1 rel_l2=1.489e-06 max_abs=7.793e-07 tol=1.0e-04 check=PASS
+MGPU version=v2 gpus=1 heads=16 kernel_ms_median=9.0068 kernel_ms_p25=8.9140 kernel_ms_p75=9.1086 wall_kernel_ms_median=9.0125 e2e_ms_median=11.5566 e2e_ms_p25=11.4435 e2e_ms_p75=11.6215 reps=20
+MGPU_RESULT version=v2 gpus=2 rel_l2=1.489e-06 max_abs=7.793e-07 tol=1.0e-04 check=PASS
+MGPU version=v2 gpus=2 heads=16 kernel_ms_median=4.7006 kernel_ms_p25=4.5998 kernel_ms_p75=4.8488 wall_kernel_ms_median=4.7089 e2e_ms_median=5.9816 e2e_ms_p25=5.9360 e2e_ms_p75=6.1305 reps=20
+MGPU_RESULT version=v6 gpus=1 rel_l2=1.469e-06 max_abs=8.091e-07 tol=1.0e-04 check=PASS
+MGPU version=v6 gpus=1 heads=16 kernel_ms_median=9.0113 kernel_ms_p25=8.9482 kernel_ms_p75=9.1379 wall_kernel_ms_median=9.0195 e2e_ms_median=11.5590 e2e_ms_p25=11.4791 e2e_ms_p75=11.6749 reps=20
+MGPU_RESULT version=v6 gpus=2 rel_l2=1.469e-06 max_abs=8.091e-07 tol=1.0e-04 check=PASS
+MGPU version=v6 gpus=2 heads=16 kernel_ms_median=4.9982 kernel_ms_p25=4.6108 kernel_ms_p75=5.0631 wall_kernel_ms_median=5.0086 e2e_ms_median=6.3161 e2e_ms_p25=5.8844 e2e_ms_p75=6.3452 reps=20
+DONE all_checks=PASS
+JOB DONE 21:19:14

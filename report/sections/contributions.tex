@@ -1,0 +1,20 @@
+% ======================================================================================
+\section*{Contribution Statement}
+\textbf{AI assistance.} Claude Code generated the initial drafts of the CUDA code, Slurm scripts, analysis scripts,
+README, and report. It also assisted with running experiments on HiPerGator under Liuyao Dai's account.
+
+\textbf{Liuyao Dai} selected the attention workload and directed the AI-assisted session. Liuyao was responsible for
+the correctness evaluation, including the FP64 reference comparison, test sizes and seeds, error tolerance, and
+memory-safety checks. Liuyao also handled the one- and two-GPU correctness checks and led the revisions to Sections~I
+and~II.
+
+\textbf{Zhonghao Chen} was responsible for the single-GPU performance evaluation. Zhonghao reviewed the kernel variants
+from v1 through v6, checked the timing comparisons against v0, and verified the end-to-end timing breakdown for
+host-to-device transfers, kernel execution, and device-to-host transfers. Zhonghao led the revisions to Sections~III
+and~IV.
+
+\textbf{Hao Qi} analyzed the recorded benchmark results, device properties, and Nsight Compute output. Hao
+cross-checked the arithmetic intensity, achieved throughput, occupancy estimates, and Amdahl's law calculation. Hao
+also revised the explanation of why some optimizations did not improve performance and documented the head
+partitioning and correctness results from the recorded multi-GPU runs. Hao led the revisions to Sections~V and~VI.
+

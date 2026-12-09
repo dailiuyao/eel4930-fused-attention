@@ -1,0 +1,42 @@
+% ======================================================================================
+\section{Correctness Verification}
+The error metric is the relative $L_2$ error over the whole output,
+\begin{equation}
+e = \lVert O_{\mathrm{GPU}}-O_{\mathrm{ref}}\rVert_2 \,/\, \lVert O_{\mathrm{ref}}\rVert_2 ,
+\end{equation}
+with tolerance $10^{-4}$. FP32 has unit roundoff $u\approx6\times10^{-8}$. Each output element sums $d$ products for
+the score and $N$ weighted values for the output. With random inputs the softmax weights spread over many keys, so
+the output is a small average of large terms, and its relative error is several times $u$. The largest error we
+measured anywhere is $1.5\times10^{-6}$ (about $25u$), at $N=4096$. The tolerance leaves 67\x{} headroom above that
+and is still more than 4{,}000\x{} below the smallest error the injected bug produces (0.42). Outputs are filled with
+NaN before each check, so an element that no thread writes fails the finiteness test.
+
+We checked 7 shapes \x{} 2 seeds \x{} 7 versions, and all \textbf{98 checks pass}. The shapes ($B\times H\times N\times d$)
+are $1\times1\times1\times64$, $1\times2\times64\times64$ (exactly one tile), $1\times3\times17\times32$,
+$1\times4\times777\times40$, $2\times3\times1000\times64$, $1\times2\times1531\times128$ and $2\times8\times4096\times64$.
+$N=17$, 777, 1000 and 1531 are not multiples of any tile size, and $d=32$, 40 and 128 exercise the zero-padding of the
+head dimension. Table~\ref{tab:err} lists the largest error of each version.
+
+\begin{table}[t]
+\caption{Largest relative $L_2$ error over 7 shapes and 2 seeds (tolerance $10^{-4}$)}
+\label{tab:err}
+\centering
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+v0 & v1 & v2 & v3 & v4 & v5 & v6\\
+\midrule
+1.2e-6 & 1.2e-6 & 1.5e-6 & 1.2e-6 & 1.2e-6 & 1.5e-6 & 1.5e-6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Memory safety.} compute-sanitizer reports 0 errors for memcheck (with $N=777$, $d=40$ and with $N=333$,
+$d=100$), initcheck and synccheck. racecheck reports 0 hazards for every shared-memory kernel (with $N=200$, $d=40$,
+and for v6 with $N=150$, $d=100$). All of these sizes are ragged on purpose.
+
+\emph{The check can fail.} \code{make bug} builds v3 and v4 without the line that rescales the partial output when
+the running maximum grows, a classic online-softmax mistake. At $N=1000$ the check fails for both ($e=0.83$ and 0.92).
+At $N=64$, v3 \emph{passes} ($2.8\times10^{-7}$) while v4 fails (0.42). v3's key tile is 64 wide, so at $N=64$ it has
+one tile and nothing ever needs rescaling; v4's 32-wide tile sees two. This is why the shapes include several key
+tiles for every tile width.
+

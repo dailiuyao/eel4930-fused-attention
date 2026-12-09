@@ -1,0 +1,23 @@
+check B=1 H=2 N=64 d=64 seed=1: 7 PASS, 0 FAIL
+check B=1 H=2 N=64 d=64 seed=2: 7 PASS, 0 FAIL
+check B=1 H=1 N=1 d=64 seed=1: 7 PASS, 0 FAIL
+check B=1 H=1 N=1 d=64 seed=2: 7 PASS, 0 FAIL
+check B=1 H=3 N=17 d=32 seed=1: 7 PASS, 0 FAIL
+check B=1 H=3 N=17 d=32 seed=2: 7 PASS, 0 FAIL
+check B=1 H=4 N=777 d=40 seed=1: 7 PASS, 0 FAIL
+check B=1 H=4 N=777 d=40 seed=2: 7 PASS, 0 FAIL
+check B=2 H=3 N=1000 d=64 seed=1: 7 PASS, 0 FAIL
+check B=2 H=3 N=1000 d=64 seed=2: 7 PASS, 0 FAIL
+check B=1 H=2 N=1531 d=128 seed=1: 7 PASS, 0 FAIL
+check B=1 H=2 N=1531 d=128 seed=2: 7 PASS, 0 FAIL
+check B=2 H=8 N=4096 d=64 seed=1: 7 PASS, 0 FAIL
+check B=2 H=8 N=4096 d=64 seed=2: 7 PASS, 0 FAIL
+sanitizer memcheck N777_d40: exit 0 | ========= ERROR SUMMARY: 0 errors 
+sanitizer memcheck N333_d100: exit 0 | ========= ERROR SUMMARY: 0 errors 
+sanitizer initcheck N777_d40: exit 0 | ========= ERROR SUMMARY: 0 errors 
+sanitizer racecheck N200_d40: exit 0 | ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings) 
+sanitizer synccheck N200_d40: exit 0 | ========= ERROR SUMMARY: 0 errors 
+sanitizer racecheck N150_d100: exit 0 | ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings) 
+bug N=1000 (16 key tiles): version=v3 rel_l2=8.290e-01 check=FAIL version=v4 rel_l2=9.151e-01 check=FAIL 
+bug N=64 (1 key tile): version=v3 rel_l2=2.834e-07 check=PASS version=v4 rel_l2=4.238e-01 check=FAIL 
+JOB DONE 21:19:27

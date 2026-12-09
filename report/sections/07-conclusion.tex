@@ -1,0 +1,12 @@
+% ======================================================================================
+\section{Reproducibility and Conclusion}
+\code{module load cuda/13.2.1 gcc/14.2.0 \&\& make} builds \code{./attn}. The size and seed are run-time arguments,
+and any $N\ge1$ with $1\le d\le128$ works. Three Slurm jobs (\code{check}, \code{bench}, \code{mgpu}) regenerate
+every log in \code{results/}. Two scripts rebuild the summary tables and both figures from those logs. Each job
+records \code{nvidia-smi}, the GPU topology, the modules and the SHA-256 of every source file. The raw outputs include
+the timing logs, the compute-sanitizer logs and the Nsight Compute reports.
+
+Fusing attention removed the $N^2$ memory traffic that dominates the standard algorithm, a 13.3\x{} kernel speedup at
+the timing size. The remaining limit is on-chip: shared-memory latency at register-limited occupancy, not DRAM. End
+to end, the PCIe copies now bound the benefit.
+
