@@ -31,7 +31,7 @@ with a largest relative $L_2$ error of $1.5\times10^{-6}$ against a tolerance of
 no errors, and an injected bug makes the check fail. At a batch of 2 with 8 heads, sequence length 4096 and head
 dimension 64 (68.7~GFLOP), the final version runs in 9.50~ms against 126.3~ms for the baseline. That is a
 13.3\x{} kernel speedup (7.2~TFLOP/s), and 142\x{} end to end against an 8-thread CPU reference. Fusion cuts DRAM
-traffic per call from 637~MB to 16.8~MB. Nsight Compute then shows the fused kernel limited by shared-memory latency at
+traffic per call (at $N=2048$) from 712~MB in the baseline to 16.7~MB. Nsight Compute then shows the fused kernel limited by shared-memory latency at
 an occupancy capped by registers. Two attempts, register micro-tiles and higher occupancy, were slower, and a third
 moved a stall without saving time; we report why. Splitting the heads over two L4s scales at 90--101\%.
 \end{abstract}

@@ -10,7 +10,7 @@ query rows loads all keys and values once, so
 I=\frac{4B_QNd}{4\,(2Nd+2B_Qd)}=62~\text{FLOP/B at } N=4096,
 \end{equation}
 250\x{} the baseline; v3 and v4 (64 rows per block) give 32. At the DRAM level, one head's $K$ and $V$ (2~MB) stay in
-the 48~MB L2, so DRAM sees only the compulsory traffic. Measured at $N=2048$, v0 moves 712~MB for 8.59~GFLOP
+the 48~MB L2, so DRAM sees only the compulsory traffic. Measured at $N=2048$, v0's three kernels move 712~MB for 8.59~GFLOP
 (12~FLOP/B) and v6 moves 16.7~MB (514~FLOP/B). The L4 ridge point is $30.3~\text{TFLOP/s}\div300~\text{GB/s}=101$~FLOP/B
 (132 with our measured copy ceiling)~\cite{l4}. The baseline is far to the memory side, the fused kernel far to the
 compute side.
@@ -78,6 +78,7 @@ v0 scores & 155.6 & 99.7 & 93.1 & -- & lg\_throttle 156.8\\
 v0 softmax & 276.4 & 91.6 & 98.6 & -- & long sb. 87.5\\
 v0 PV & 280.4 & 98.2 & 96.2 & -- & lg\_throttle 20.9\\
 v1 scores & 148.5 & 98.0 & 98.2 & 0.7 & MIO 24.6\\
+v1 softmax & 275.8 & 92.2 & 99.1 & -- & long sb. 87.5\\
 v1 PV & 212.5 & 97.2 & 96.8 & 0.6 & MIO 26.8\\
 v2 & 16.8 & 54.8 & 18.4 & 4.6 & wait 1.38\\
 v3 & 14.5 & 62.9 & 16.7 & 3.5 & short sb. 1.10\\

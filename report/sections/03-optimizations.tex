@@ -43,7 +43,7 @@ became slower (21.82 to 26.13~ms; see Section~\ref{sec:miss}).
 \emph{Hypothesis:} after v1, the round trips of $S$ and $P$ through DRAM dominate (the softmax alone runs at 92\% of
 DRAM peak). One fused kernel with a running row maximum and sum~\cite{milakov2018,dao2022} removes all $N^2$ traffic
 and two kernel launches. \emph{Result:} 61.86 to 9.443~ms (6.55\x). DRAM traffic per call (measured at $N=2048$) drops
-from 637~MB to 16.8~MB, about the size of $Q$, $K$ and $V$. Memory use falls from $O(N^2)$ to $O(Nd)$. Each thread
+from 637~MB over v1's three kernels (Table~\ref{tab:ncu}) to 16.8~MB, about the size of $Q$, $K$ and $V$. Memory use falls from $O(N^2)$ to $O(Nd)$. Each thread
 owns one query row and keeps $q$ and $o$ in registers, while blocks stage tiles of $K$ and $V$ in shared memory.
 
 \subsection{v3: Register Micro-Tiles (a Miss)}
