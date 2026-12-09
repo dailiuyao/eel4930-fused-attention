@@ -1,0 +1,102 @@
+% ======================================================================================
+\section{Performance Analysis}
+
+\subsection{Arithmetic Intensity (FLOPs per Byte)}
+In v0, each score costs $2d$ FLOPs and loads $2d$ floats ($8d$~B), so the ratio is \textbf{0.25~FLOP/B}. PV is the
+same, and the softmax is also about 0.25 (roughly 5 FLOPs per element against three reads and two writes). Tiling with
+$T=16$ in v1 reuses each loaded element 16 times, giving 4~FLOP/B. In the fused row-wise kernel, a block of $B_Q=128$
+query rows loads all keys and values once, so
+\begin{equation}
+I=\frac{4B_QNd}{4\,(2Nd+2B_Qd)}=62~\text{FLOP/B at } N=4096,
+\end{equation}
+250\x{} the baseline; v3 and v4 (64 rows per block) give 32. At the DRAM level, one head's $K$ and $V$ (2~MB) stay in
+the 48~MB L2, so DRAM sees only the compulsory traffic. Measured at $N=2048$, v0 moves 712~MB for 8.59~GFLOP
+(12~FLOP/B) and v6 moves 16.7~MB (514~FLOP/B). The L4 ridge point is $30.3~\text{TFLOP/s}\div300~\text{GB/s}=101$~FLOP/B
+(132 with our measured copy ceiling)~\cite{l4}. The baseline is far to the memory side, the fused kernel far to the
+compute side.
+
+\subsection{Achieved Throughput}
+A float4 copy kernel over two 1~GiB buffers (21\x{} the L2) measures 229.8~GB/s, and \code{cudaMemcpy}
+device-to-device measures 232.5~GB/s, against the datasheet's 300~GB/s.
+\begin{itemize}
+\item \emph{v0} reaches 0.54~TFLOP/s, 1.8\% of the 30.3~TFLOP/s FP32 peak. Its softmax kernel moves 274~GB/s (91.6\% of
+DRAM peak by Nsight Compute's byte count), faster than our copy kernel. A plain copy is therefore not a strict
+ceiling on this part: read-heavy passes stream better than a 1:1 read/write copy.
+\item \emph{v6} reaches 7.24~TFLOP/s, 24\% of the datasheet peak. At the median clock measured under load (1635~MHz),
+the attainable FP32 peak is $58\times128\times2\times1.635$~GHz $=24.3$~TFLOP/s, and v6 reaches 30\% of that. Its DRAM
+throughput is only 14~GB/s, under 5\% of peak.
+\end{itemize}
+
+\subsection{Occupancy}
+Table~\ref{tab:occ} gives the theoretical occupancy, from \code{cudaGetDeviceProperties} and
+\code{cudaOccupancy}\allowbreak\code{MaxActiveBlocks}\allowbreak\code{PerMultiprocessor}, next to the achieved occupancy measured by Nsight Compute. The SM
+limits are 1536~threads, 65{,}536 registers and 100~KB of shared memory. At $d=128$ the row-wise kernel needs 255
+registers and spills 136~B, which caps it at two blocks (17\%); this is the reason for v6's switch.
+
+\begin{table}[t]
+\caption{Occupancy at $d=64$: theoretical (queried) and achieved (Nsight Compute)}
+\label{tab:occ}
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l r r r r l r r@{}}
+\toprule
+Kernel & Thr. & Regs & Smem & Blk/SM & Limit & Theor. & Ach.\\
+\midrule
+v0, v1 & 256 & 18--40 & $\le$2.2K & 6 & threads & 100\% & 93--99\%\\
+v2/v5/v6 & 128 & 168 & 32K & 3 & regs, smem & 25\% & 18.4\%\\
+v3 & 256 & 64 & 67K & 1 & smem & 17\% & 16.7\%\\
+v4 & 256 & 64 & 42K & 2 & smem & 33\% & 30.4\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Bottleneck}
+Table~\ref{tab:ncu} gives the Nsight Compute evidence at $B=1$, $H=8$, $N=2048$, $d=64$.
+
+\emph{v0 is memory-bound, but not on DRAM at first.} Its $QK^\top$, which takes 76\% of its time, shows memory
+throughput at 99.7\% but DRAM at only 5\%, moves 875~MB through L2, and stalls on the load/store queue. Each thread
+streams its own row of $K$, so the limit is L1 and L2 request throughput. The softmax is DRAM-bound at 92\% of peak,
+stalled on memory latency (long scoreboard 87.5).
+
+\emph{The fused kernels are bound neither by memory nor by compute.} They run at about 54\% SM and memory throughput
+and 5\% DRAM, with issue slots 49\% used and the FMA pipe 36\% busy. Two controlled experiments show the cause:
+latency on shared-memory operands, at an occupancy capped by registers. v5 removed the dependent-FMA stall, and the
+same time reappeared as short-scoreboard stalls. v4 doubled occupancy, and the extra warps queued on the same
+shared-memory pipe. The next step would be wider register tiles fed by 128-bit loads from transposed shared-memory
+tiles, or tensor cores, which would change the precision.
+
+\begin{table}[t]
+\caption{Nsight Compute evidence ($B{=}1$, $H{=}8$, $N{=}2048$, $d{=}64$)}
+\label{tab:ncu}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l r r r r@{\hspace{9pt}}l@{}}
+\toprule
+Kernel & DRAM MB & Mem.\% & Ach.occ. & FMA/LD & Dominant stall\\
+\midrule
+v0 scores & 155.6 & 99.7 & 93.1 & -- & lg\_throttle 156.8\\
+v0 softmax & 276.4 & 91.6 & 98.6 & -- & long sb. 87.5\\
+v0 PV & 280.4 & 98.2 & 96.2 & -- & lg\_throttle 20.9\\
+v1 scores & 148.5 & 98.0 & 98.2 & 0.7 & MIO 24.6\\
+v1 PV & 212.5 & 97.2 & 96.8 & 0.6 & MIO 26.8\\
+v2 & 16.8 & 54.8 & 18.4 & 4.6 & wait 1.38\\
+v3 & 14.5 & 62.9 & 16.7 & 3.5 & short sb. 1.10\\
+v4 & 14.7 & 78.1 & 30.4 & 3.3 & MIO 2.34\\
+v5 = v6 & 16.7 & 54.0 & 18.5 & 4.7 & short sb. 2.04\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What Did Not Help, and Why}
+\label{sec:miss}
+\begin{itemize}
+\item \emph{Tiling PV in v1.} The naive PV already reads $V$ coalesced and $P$ as a broadcast. Its cost is streaming
+$P$ from DRAM (280~MB), which tiling does not reduce. Tiling added shared-memory traffic instead (MIO stall 26.8) and
+made PV 20\% slower.
+\item \emph{Register micro-tiles (v3).} They should have cut loads per FMA, but scalar padded loads did the opposite.
+\item \emph{More occupancy (v4).} No gain, because the shared-memory pipe, not latency, was saturated.
+\item \emph{ILP (v5).} It fixed the stall it targeted, but the time did not move.
+\item \emph{Small problems.} At $N=512$ the row-wise kernel launches only 64 blocks for 58 SMs, so v3 and v4 are faster
+there (0.21 against 0.25~ms). v6 chooses by head dimension only; a size threshold would be the next refinement.
+\end{itemize}
+

@@ -1,0 +1,31 @@
+% ======================================================================================
+\section{Multi-GPU Scaling}
+Heads are independent, so each GPU takes a contiguous range of heads, and when the heads do not divide evenly the
+first GPUs take one extra. Each GPU copies its own slice over its own PCIe link; the two L4s sit on different NUMA
+nodes with no NVLink. The only communication is therefore the scatter of $Q$, $K$, $V$ and the gather of $O$. The same
+check passes at one and two GPUs: $e=1.5\times10^{-6}$ at the timing size and $1.0\times10^{-6}$ with 15 heads,
+identical at both GPU counts. Table~\ref{tab:mgpu} gives the strong-scaling results.
+
+\begin{table}[t]
+\caption{Strong scaling over 1 and 2 GPUs (efficiency $T_1/(2T_2)$)}
+\label{tab:mgpu}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Case & Kernel ms & Eff. & E2E ms & Eff. & Copies$^a$\\
+\midrule
+v6, 4096, 8+8 & 9.01$\rightarrow$5.00 & 90\% & 11.56$\rightarrow$6.32 & 92\% & 22\%\\
+v2, 4096, 8+8 & 9.01$\rightarrow$4.70 & 96\% & 11.56$\rightarrow$5.98 & 97\% & 22\%\\
+v5, 2048, 8+7 & 2.31$\rightarrow$1.16 & 99\% & 3.51$\rightarrow$1.81 & 97\% & 34\%\\
+v5, 8192, 16+16 & 71.87$\rightarrow$35.56 & 101\% & 80.63$\rightarrow$40.84 & 99\% & 11\%\\
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize Case: version, $N$, heads per GPU. $^a$Share of end-to-end time spent copying, on one GPU.}
+\end{table}
+
+Scaling is near-linear because nothing is exchanged between GPUs, and the copy share (shown for one GPU) changes by
+at most two points at two GPUs because each GPU uses its own link. The two-GPU time is the slower of two GPUs that are
+power-capped independently: the interquartile range of v6 is 4.61--5.06~ms on two GPUs against 8.95--9.14~ms on one.
+That accounts for the 90--96\% spread at the timing size. On four times the work, the efficiency is 101\%.
+
