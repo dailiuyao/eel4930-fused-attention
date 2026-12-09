@@ -1,0 +1,14 @@
+DEVICE name="NVIDIA L4" cc=8.9 sms=58 l2_bytes=50331648 global_mem_gb=22.0 runtime=13020 driver=13020 visible_devices=1
+CONFIG B=2 H=8 N=64 d=128 seed=1 reps=1 warmup=3 check=none tol=1.0e-04 cpu_threads=8 gflop=0.034
+DEVICE_LIMITS max_threads_per_sm=1536 max_warps_per_sm=48 regs_per_sm=65536 smem_per_sm=102400 smem_per_block_optin=101376 max_blocks_per_sm=24
+KERNEL version=v0 name=scores_naive d=128 threads=256 regs=39 spill_bytes=0 smem_bytes=0 blocks_per_sm=6 limit_threads=6 limit_regs=6 limit_smem=99 occupancy=1.000
+KERNEL version=v0,v1 name=softmax_rows d=128 threads=256 regs=18 spill_bytes=0 smem_bytes=128 blocks_per_sm=6 limit_threads=6 limit_regs=10 limit_smem=88 occupancy=1.000
+KERNEL version=v0 name=pv_naive d=128 threads=256 regs=40 spill_bytes=0 smem_bytes=0 blocks_per_sm=6 limit_threads=6 limit_regs=6 limit_smem=99 occupancy=1.000
+KERNEL version=v1 name=scores_tiled d=128 threads=256 regs=38 spill_bytes=0 smem_bytes=2176 blocks_per_sm=6 limit_threads=6 limit_regs=6 limit_smem=32 occupancy=1.000
+KERNEL version=v1 name=pv_tiled d=128 threads=256 regs=38 spill_bytes=0 smem_bytes=2176 blocks_per_sm=6 limit_threads=6 limit_regs=6 limit_smem=32 occupancy=1.000
+KERNEL version=v2 name=attn_rowwise(ACC=1) d=128 threads=128 regs=255 spill_bytes=136 smem_bytes=32768 blocks_per_sm=2 limit_threads=12 limit_regs=2 limit_smem=3 occupancy=0.167
+KERNEL version=v5 name=attn_rowwise(ACC=4) d=128 threads=128 regs=255 spill_bytes=136 smem_bytes=32768 blocks_per_sm=2 limit_threads=12 limit_regs=2 limit_smem=3 occupancy=0.167
+KERNEL version=v3 name=attn_tiled(BC=v3) d=128 threads=256 regs=80 spill_bytes=0 smem_bytes=75136 blocks_per_sm=1 limit_threads=6 limit_regs=3 limit_smem=1 occupancy=0.167
+KERNEL version=v4 name=attn_tiled(BC=v4) d=128 threads=256 regs=75 spill_bytes=0 smem_bytes=54592 blocks_per_sm=1 limit_threads=6 limit_regs=3 limit_smem=1 occupancy=0.167
+TIME version=v5 median_ms=0.1022 p25_ms=0.1022 p75_ms=0.1022 min_ms=0.1022 max_ms=0.1022 reps=1 gflops=328.2
+DONE all_checks=skipped

@@ -1,0 +1,99 @@
+==PROF== Connected to process 2763639 (/tmp/p5.JQin87/attn)
+==PROF== Profiling "attn_tiled" - 0 (1/1): 0%....50%....100% - 10 passes
+DEVICE name="NVIDIA L4" cc=8.9 sms=58 l2_bytes=50331648 global_mem_gb=22.0 runtime=13020 driver=13020 visible_devices=1
+CONFIG B=1 H=8 N=2048 d=64 seed=1 reps=1 warmup=0 check=none tol=1.0e-04 cpu_threads=8 gflop=8.590
+TIME version=v4 median_ms=1.3271 p25_ms=1.3271 p75_ms=1.3271 min_ms=1.3271 max_ms=1.3271 reps=1 gflops=6472.7
+DONE all_checks=skipped
+==PROF== Disconnected from process 2763639
+[2763639] attn@127.0.0.1
+  void attn_tiled<64, 32>(const float *, const float *, const float *, float *, int, int, float) (32, 8, 1)x(256, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------------------------------- ----------- ------------
+    Metric Name                                                               Metric Unit Metric Value
+    ------------------------------------------------------------------------- ----------- ------------
+    dram__bytes_read.sum                                                            Mbyte        14.66
+    dram__bytes_write.sum                                                            byte            0
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                                     6,553
+    l1tex__t_bytes.sum                                                              Mbyte       276.82
+    lts__t_bytes.sum                                                                Mbyte       276.23
+    sm__pipe_fma_cycles_active.avg.pct_of_peak_sustained_active                         %        30.90
+    smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio                 inst         0.36
+    smsp__average_warps_issue_stalled_lg_throttle_per_issue_active.ratio             inst         0.01
+    smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio         inst         0.46
+    smsp__average_warps_issue_stalled_mio_throttle_per_issue_active.ratio            inst         2.34
+    smsp__average_warps_issue_stalled_short_scoreboard_per_issue_active.ratio        inst         0.43
+    smsp__average_warps_issue_stalled_wait_per_issue_active.ratio                    inst         0.68
+    smsp__inst_executed_op_shared_ld.sum                                             inst   49,283,072
+    smsp__inst_executed_pipe_fma.sum                                                 inst  164,018,176
+    smsp__issue_active.avg.pct_of_peak_sustained_active                                 %        49.74
+    ------------------------------------------------------------------------- ----------- ------------
+
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------
+    Metric Name             Metric Unit Metric Value
+    ----------------------- ----------- ------------
+    DRAM Frequency                  Ghz         6.24
+    SM Frequency                    Ghz         1.93
+    Elapsed Cycles                cycle    2,612,115
+    Memory Throughput                 %        78.12
+    DRAM Throughput                   %         3.61
+    Duration                         ms         1.35
+    L1/TEX Cache Throughput           %        87.91
+    L2 Cache Throughput               %         7.62
+    SM Active Cycles              cycle 2,317,574.45
+    Compute (SM) Throughput           %        78.12
+    ----------------------- ----------- ------------
+
+    INF   Compute and Memory are well-balanced: To reduce runtime, both computation and memory traffic must be reduced. 
+          Check both the Compute Workload Analysis and Memory Workload Analysis sections.                               
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   256
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                    256
+    Registers Per Thread             register/thread              64
+    Shared Memory Configuration Size           Kbyte          102.40
+    Driver Shared Memory Per Block       Kbyte/block            1.02
+    Dynamic Shared Memory Per Block      Kbyte/block           42.37
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              58
+    Stack Size                                                 1,024
+    Threads                                   thread          65,536
+    # TPCs                                                        29
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                2.21
+    -------------------------------- --------------- ---------------
+
+    OPT   Est. Speedup: 33.33%                                                                                          
+          A wave of thread blocks is defined as the maximum number of blocks that can be executed in parallel on the    
+          target GPU. The number of blocks in a wave depends on the number of multiprocessors and the theoretical       
+          occupancy of the kernel. This kernel launch results in 2 full waves and a partial wave of 24 thread blocks.   
+          Under the assumption of a uniform execution duration of all thread blocks, this partial wave may account for  
+          up to 33.3% of the total runtime of this kernel. Try launching a grid with no partial wave. The overall       
+          impact of this tail effect also lessens with the number of full waves executed for a grid. See the Hardware   
+          Model (https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#metrics-hw-model) description for     
+          more details on launch configurations.                                                                        
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           24
+    Block Limit Registers                 block            4
+    Block Limit Shared Mem                block            2
+    Block Limit Warps                     block            6
+    Theoretical Active Warps per SM        warp           16
+    Theoretical Occupancy                     %        33.33
+    Achieved Occupancy                        %        30.44
+    Achieved Active Warps Per SM           warp        14.61
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 66.67%                                                                                    
+          The 4.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (33.3%) is limited by the required amount of      
+          shared memory.                                                                                                
+

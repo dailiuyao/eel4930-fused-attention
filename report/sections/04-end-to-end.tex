@@ -1,0 +1,14 @@
+% ======================================================================================
+\section{End-to-End Speedup}
+With pinned host buffers, v6 takes 1.88~ms to copy $Q$, $K$ and $V$ to the device, 8.23~ms in the kernel and 0.70~ms
+to copy $O$ back: 10.82~ms in all. The CPU FP64 reference takes 1541~ms on the job's 8~cores, an end-to-end speedup of
+142\x. The kernel speedup over the GPU baseline is 13.3\x; the two numbers compare against different baselines, a GPU
+kernel and a CPU program. Within the GPU path, the copies are a fixed 2.58~ms, or 24\% of the end-to-end time. By
+Amdahl's law, even an infinitely fast kernel would reach at most $1541/2.58\approx597$\x{} end to end. Keeping data on
+the GPU across layers would matter more than any further kernel work.
+
+The kernel measured 8.23~ms here but 9.50~ms back to back. During the timing rounds the L4 ran close to its 72~W
+limit, with a median power of 63.4~W, a maximum of 71.2~W, and an SM clock of 1275--2040~MHz (median 1635~MHz). The
+copies give it idle gaps in which it boosts higher. All kernel comparisons in Section~III therefore come from
+interleaved back-to-back runs on the same GPU.
+

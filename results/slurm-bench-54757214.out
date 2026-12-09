@@ -1,0 +1,20 @@
+copy ceiling: COPY bytes=1073741824 kernel_gbs_median=229.8 kernel_gbs_max=230.7 memcpy_gbs_median=232.5 memcpy_gbs_max=233.3 reps=20
+round 1: version=v0 median_ms=126.2469 version=v1 median_ms=61.8593 version=v2 median_ms=9.4535 version=v3 median_ms=11.8077 version=v4 median_ms=12.0218 version=v5 median_ms=9.2575 version=v6 median_ms=9.4966 
+round 2: version=v0 median_ms=126.3037 version=v1 median_ms=61.7127 version=v2 median_ms=9.3768 version=v3 median_ms=11.9035 version=v4 median_ms=12.0571 version=v5 median_ms=9.3097 version=v6 median_ms=9.4162 
+round 3: version=v0 median_ms=127.1311 version=v1 median_ms=62.3053 version=v2 median_ms=9.4427 version=v3 median_ms=11.9516 version=v4 median_ms=12.0535 version=v5 median_ms=9.2887 version=v6 median_ms=9.5026 
+e2e: E2E version=v2 h2d_ms=1.8808 kernel_ms=8.1771 d2h_ms=0.7001 total_ms=10.7616 cpu_ref_ms=1536.1 cpu_threads=8 speedup_vs_cpu=142.7
+e2e: E2E version=v6 h2d_ms=1.8807 kernel_ms=8.2337 d2h_ms=0.7014 total_ms=10.8212 cpu_ref_ms=1540.9 cpu_threads=8 speedup_vs_cpu=142.4
+sweep N=512 d=64: version=v0 median_ms=1.6466 version=v1 median_ms=0.7199 version=v2 median_ms=0.2427 version=v3 median_ms=0.2077 version=v4 median_ms=0.2048 version=v5 median_ms=0.2467 version=v6 median_ms=0.2459 
+sweep N=1024 d=64: version=v0 median_ms=7.1265 version=v1 median_ms=3.4770 version=v2 median_ms=0.7060 version=v3 median_ms=0.8079 version=v4 median_ms=0.7629 version=v5 median_ms=0.6938 version=v6 median_ms=0.6932 
+sweep N=2048 d=64: version=v0 median_ms=30.0046 version=v1 median_ms=15.1885 version=v2 median_ms=2.4104 version=v3 median_ms=2.9460 version=v4 median_ms=2.8103 version=v5 median_ms=2.6490 version=v6 median_ms=2.6204 
+sweep N=4096 d=64: version=v0 median_ms=127.2132 version=v1 median_ms=61.7887 version=v2 median_ms=8.9697 version=v3 median_ms=11.9049 version=v4 median_ms=12.3034 version=v5 median_ms=9.4915 version=v6 median_ms=9.3204 
+sweep N=8192 d=64: version=v0 median_ms=498.0142 version=v1 median_ms=250.8257 version=v2 median_ms=36.8000 version=v3 median_ms=46.7528 version=v4 median_ms=47.6938 version=v5 median_ms=36.3540 version=v6 median_ms=36.7918 
+d=128: version=v0 median_ms=235.6224 version=v1 median_ms=107.4309 version=v2 median_ms=36.6822 version=v3 median_ms=24.0266 version=v4 median_ms=28.7933 version=v5 median_ms=36.4764 version=v6 median_ms=24.1085 
+ncu v0: exit 0
+ncu v1: exit 0
+ncu v2: exit 0
+ncu v3: exit 0
+ncu v4: exit 0
+ncu v5: exit 0
+ncu v6: exit 0
+JOB DONE 21:20:30

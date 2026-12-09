@@ -1,0 +1,244 @@
+==PROF== Connected to process 2761003 (/tmp/p5.JQin87/attn)
+==PROF== Profiling "scores_tiled" - 0 (1/3): 0%....50%....100% - 10 passes
+==PROF== Profiling "softmax_rows(float *, int)" - 1 (2/3): 0%....50%....100% - 10 passes
+==PROF== Profiling "pv_tiled" - 2 (3/3): 0%....50%....100% - 10 passes
+DEVICE name="NVIDIA L4" cc=8.9 sms=58 l2_bytes=50331648 global_mem_gb=22.0 runtime=13020 driver=13020 visible_devices=1
+CONFIG B=1 H=8 N=2048 d=64 seed=1 reps=1 warmup=0 check=none tol=1.0e-04 cpu_threads=8 gflop=8.590
+TIME version=v1 median_ms=6.4174 p25_ms=6.4174 p75_ms=6.4174 min_ms=6.4174 max_ms=6.4174 reps=1 gflops=1338.5
+STAGE version=v1 stage=scores median_ms=2.6962
+STAGE version=v1 stage=softmax median_ms=1.0916
+STAGE version=v1 stage=pv median_ms=2.6451
+DONE all_checks=skipped
+==PROF== Disconnected from process 2761003
+[2761003] attn@127.0.0.1
+  scores_tiled(const float *, const float *, float *, int, int, float) (128, 128, 8)x(16, 16, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------------------------------- ----------- ------------
+    Metric Name                                                               Metric Unit Metric Value
+    ------------------------------------------------------------------------- ----------- ------------
+    dram__bytes_read.sum                                                            Mbyte        11.83
+    dram__bytes_write.sum                                                           Mbyte       136.67
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                                         0
+    l1tex__t_bytes.sum                                                              Gbyte         1.21
+    lts__t_bytes.sum                                                                Mbyte       921.85
+    sm__pipe_fma_cycles_active.avg.pct_of_peak_sustained_active                         %         7.76
+    smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio                 inst         6.10
+    smsp__average_warps_issue_stalled_lg_throttle_per_issue_active.ratio             inst         0.01
+    smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio         inst         3.13
+    smsp__average_warps_issue_stalled_mio_throttle_per_issue_active.ratio            inst        24.63
+    smsp__average_warps_issue_stalled_short_scoreboard_per_issue_active.ratio        inst         0.34
+    smsp__average_warps_issue_stalled_wait_per_issue_active.ratio                    inst         2.11
+    smsp__inst_executed_op_shared_ld.sum                                             inst  134,217,728
+    smsp__inst_executed_pipe_fma.sum                                                 inst   94,371,840
+    smsp__issue_active.avg.pct_of_peak_sustained_active                                 %        27.86
+    ------------------------------------------------------------------------- ----------- ------------
+
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------
+    Metric Name             Metric Unit Metric Value
+    ----------------------- ----------- ------------
+    DRAM Frequency                  Ghz         6.24
+    SM Frequency                    Ghz         2.04
+    Elapsed Cycles                cycle    5,425,302
+    Memory Throughput                 %        98.03
+    DRAM Throughput                   %        18.62
+    Duration                         ms         2.66
+    L1/TEX Cache Throughput           %        98.08
+    L2 Cache Throughput               %        14.46
+    SM Active Cycles              cycle 5,419,042.02
+    Compute (SM) Throughput           %        98.03
+    ----------------------- ----------- ------------
+
+    INF   This workload is utilizing greater than 80.0% of the available compute or memory performance of this device.  
+          To further improve performance, work will likely need to be shifted from the most utilized to another unit.   
+          Start by analyzing workloads in the Compute Workload Analysis section.                                        
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   256
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                131,072
+    Registers Per Thread             register/thread              38
+    Shared Memory Configuration Size           Kbyte           65.54
+    Driver Shared Memory Per Block       Kbyte/block            1.02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            2.18
+    # SMs                                         SM              58
+    Stack Size                                                 1,024
+    Threads                                   thread      33,554,432
+    # TPCs                                                        29
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                              376.64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           24
+    Block Limit Registers                 block            6
+    Block Limit Shared Mem                block           20
+    Block Limit Warps                     block            6
+    Theoretical Active Warps per SM        warp           48
+    Theoretical Occupancy                     %          100
+    Achieved Occupancy                        %        98.25
+    Achieved Active Warps Per SM           warp        47.16
+    ------------------------------- ----------- ------------
+
+  softmax_rows(float *, int) (16384, 1, 1)x(256, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------------------------------- ----------- ------------
+    Metric Name                                                               Metric Unit Metric Value
+    ------------------------------------------------------------------------- ----------- ------------
+    dram__bytes_read.sum                                                            Mbyte       148.87
+    dram__bytes_write.sum                                                           Mbyte       126.97
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                                     2,458
+    l1tex__t_bytes.sum                                                              Mbyte       670.98
+    lts__t_bytes.sum                                                                Mbyte       429.37
+    sm__pipe_fma_cycles_active.avg.pct_of_peak_sustained_active                         %         3.26
+    smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio                 inst        10.65
+    smsp__average_warps_issue_stalled_lg_throttle_per_issue_active.ratio             inst         0.18
+    smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio         inst        87.54
+    smsp__average_warps_issue_stalled_mio_throttle_per_issue_active.ratio            inst         0.36
+    smsp__average_warps_issue_stalled_short_scoreboard_per_issue_active.ratio        inst         2.08
+    smsp__average_warps_issue_stalled_wait_per_issue_active.ratio                    inst         2.32
+    smsp__inst_executed_op_shared_ld.sum                                             inst      294,912
+    smsp__inst_executed_pipe_fma.sum                                                 inst   15,056,896
+    smsp__issue_active.avg.pct_of_peak_sustained_active                                 %        11.32
+    ------------------------------------------------------------------------- ----------- ------------
+
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------
+    Metric Name             Metric Unit Metric Value
+    ----------------------- ----------- ------------
+    DRAM Frequency                  Ghz         6.24
+    SM Frequency                    Ghz         2.03
+    Elapsed Cycles                cycle    2,028,283
+    Memory Throughput                 %        92.20
+    DRAM Throughput                   %        92.20
+    Duration                         us       998.11
+    L1/TEX Cache Throughput           %        16.14
+    L2 Cache Throughput               %        22.03
+    SM Active Cycles              cycle 1,989,073.28
+    Compute (SM) Throughput           %        12.78
+    ----------------------- ----------- ------------
+
+    INF   This workload is utilizing greater than 80.0% of the available compute or memory performance of this device.  
+          To further improve performance, work will likely need to be shifted from the most utilized to another unit.   
+          Start by analyzing DRAM in the Memory Workload Analysis section.                                              
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   256
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                 16,384
+    Registers Per Thread             register/thread              18
+    Shared Memory Configuration Size           Kbyte           16.38
+    Driver Shared Memory Per Block       Kbyte/block            1.02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block        byte/block             128
+    # SMs                                         SM              58
+    Stack Size                                                 1,024
+    Threads                                   thread       4,194,304
+    # TPCs                                                        29
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                               47.08
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           24
+    Block Limit Registers                 block           10
+    Block Limit Shared Mem                block           14
+    Block Limit Warps                     block            6
+    Theoretical Active Warps per SM        warp           48
+    Theoretical Occupancy                     %          100
+    Achieved Occupancy                        %        99.07
+    Achieved Active Warps Per SM           warp        47.56
+    ------------------------------- ----------- ------------
+
+  pv_tiled(const float *, const float *, float *, int, int) (4, 128, 8)x(16, 16, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------------------------------- ----------- ------------
+    Metric Name                                                               Metric Unit Metric Value
+    ------------------------------------------------------------------------- ----------- ------------
+    dram__bytes_read.sum                                                            Mbyte       206.92
+    dram__bytes_write.sum                                                           Mbyte         5.60
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                                         0
+    l1tex__t_bytes.sum                                                              Gbyte         1.08
+    lts__t_bytes.sum                                                                Gbyte         1.07
+    sm__pipe_fma_cycles_active.avg.pct_of_peak_sustained_active                         %         7.20
+    smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio                 inst         5.85
+    smsp__average_warps_issue_stalled_lg_throttle_per_issue_active.ratio             inst         0.01
+    smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio         inst         5.78
+    smsp__average_warps_issue_stalled_mio_throttle_per_issue_active.ratio            inst        26.80
+    smsp__average_warps_issue_stalled_short_scoreboard_per_issue_active.ratio        inst         0.45
+    smsp__average_warps_issue_stalled_wait_per_issue_active.ratio                    inst         1.80
+    smsp__inst_executed_op_shared_ld.sum                                             inst  134,217,728
+    smsp__inst_executed_pipe_fma.sum                                                 inst   84,541,440
+    smsp__issue_active.avg.pct_of_peak_sustained_active                                 %        24.97
+    ------------------------------------------------------------------------- ----------- ------------
+
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------
+    Metric Name             Metric Unit Metric Value
+    ----------------------- ----------- ------------
+    DRAM Frequency                  Ghz         6.24
+    SM Frequency                    Ghz         2.00
+    Elapsed Cycles                cycle    5,380,168
+    Memory Throughput                 %        97.18
+    DRAM Throughput                   %        26.38
+    Duration                         ms         2.69
+    L1/TEX Cache Throughput           %        97.92
+    L2 Cache Throughput               %        14.56
+    SM Active Cycles              cycle 5,320,541.98
+    Compute (SM) Throughput           %        97.18
+    ----------------------- ----------- ------------
+
+    INF   This workload is utilizing greater than 80.0% of the available compute or memory performance of this device.  
+          To further improve performance, work will likely need to be shifted from the most utilized to another unit.   
+          Start by analyzing workloads in the Compute Workload Analysis section.                                        
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   256
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  4,096
+    Registers Per Thread             register/thread              38
+    Shared Memory Configuration Size           Kbyte           65.54
+    Driver Shared Memory Per Block       Kbyte/block            1.02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            2.18
+    # SMs                                         SM              58
+    Stack Size                                                 1,024
+    Threads                                   thread       1,048,576
+    # TPCs                                                        29
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                               11.77
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           24
+    Block Limit Registers                 block            6
+    Block Limit Shared Mem                block           20
+    Block Limit Warps                     block            6
+    Theoretical Active Warps per SM        warp           48
+    Theoretical Occupancy                     %          100
+    Achieved Occupancy                        %        96.75
+    Achieved Active Warps Per SM           warp        46.44
+    ------------------------------- ----------- ------------
+

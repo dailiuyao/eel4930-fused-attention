@@ -1,0 +1,5 @@
+DEVICE name="NVIDIA L4" cc=8.9 sms=58 l2_bytes=50331648 global_mem_gb=22.0 runtime=13020 driver=13020 visible_devices=1
+CONFIG B=2 H=8 N=64 d=64 seed=1 reps=20 warmup=3 check=none tol=1.0e-04 cpu_threads=8 gflop=0.017
+COPY bytes=1073741824 kernel_gbs_median=229.8 kernel_gbs_max=230.7 memcpy_gbs_median=232.5 memcpy_gbs_max=233.3 reps=20
+TIME version=v5 median_ms=0.0333 p25_ms=0.0328 p75_ms=0.0338 min_ms=0.0328 max_ms=0.0379 reps=20 gflops=504.4
+DONE all_checks=skipped

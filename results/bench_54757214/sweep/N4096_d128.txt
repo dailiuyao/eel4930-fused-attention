@@ -1,0 +1,16 @@
+DEVICE name="NVIDIA L4" cc=8.9 sms=58 l2_bytes=50331648 global_mem_gb=22.0 runtime=13020 driver=13020 visible_devices=1
+CONFIG B=2 H=8 N=4096 d=128 seed=1 reps=10 warmup=2 check=none tol=1.0e-04 cpu_threads=8 gflop=137.439
+TIME version=v0 median_ms=235.6224 p25_ms=235.2238 p75_ms=236.0960 min_ms=229.4824 max_ms=236.2603 reps=10 gflops=583.3
+STAGE version=v0 stage=scores median_ms=180.9290
+STAGE version=v0 stage=softmax median_ms=9.1407
+STAGE version=v0 stage=pv median_ms=45.7119
+TIME version=v1 median_ms=107.4309 p25_ms=106.4423 p75_ms=109.8028 min_ms=106.0729 max_ms=112.3789 reps=10 gflops=1279.3
+STAGE version=v1 stage=scores median_ms=50.0055
+STAGE version=v1 stage=softmax median_ms=9.1341
+STAGE version=v1 stage=pv median_ms=49.0613
+TIME version=v2 median_ms=36.6822 p25_ms=36.2701 p75_ms=37.0058 min_ms=35.6874 max_ms=37.5890 reps=10 gflops=3746.7
+TIME version=v3 median_ms=24.0266 p25_ms=23.9401 p75_ms=24.2654 min_ms=23.5839 max_ms=24.5606 reps=10 gflops=5720.3
+TIME version=v4 median_ms=28.7933 p25_ms=28.7133 p75_ms=29.0006 min_ms=28.4703 max_ms=29.1308 reps=10 gflops=4773.3
+TIME version=v5 median_ms=36.4764 p25_ms=36.2394 p75_ms=36.6810 min_ms=35.8625 max_ms=36.9234 reps=10 gflops=3767.9
+TIME version=v6 median_ms=24.1085 p25_ms=23.9422 p75_ms=24.2493 min_ms=23.7198 max_ms=24.5370 reps=10 gflops=5700.8
+DONE all_checks=skipped

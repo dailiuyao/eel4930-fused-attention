@@ -1,0 +1,87 @@
+% ======================================================================================
+\section{Optimizations}
+Each version changes one thing and states a hypothesis beforehand. Times are median kernel times at the timing size:
+3 rounds of 20 timed runs after 3 warm-ups, with all versions interleaved in every round. We report the median of the
+3 round medians; the round medians agree within 1\%. Table~\ref{tab:ladder} and Fig.~\ref{fig:versions} summarize
+the results.
+
+\begin{table}[t]
+\caption{Median time per call at $B{=}2$, $H{=}8$, $N{=}4096$, $d{=}64$}
+\label{tab:ladder}
+\centering
+\begin{tabular}{@{}l l r r r@{}}
+\toprule
+Ver. & Change & ms & vs v0 & vs prev.\\
+\midrule
+v0 & baseline, three kernels & 126.30 & 1.0\x & --\\
+v1 & shared-memory tiling & 61.86 & 2.0\x & 2.04\x\\
+v2 & fused, online softmax & 9.443 & 13.4\x & 6.55\x\\
+v3 & register micro-tiles & 11.903 & 10.6\x & 0.79\x\\
+v4 & v3, 2 blocks/SM & 12.053 & 10.5\x & 0.99\x\\
+v5 & v2, 4 partial sums & 9.289 & 13.6\x & 1.02\x\\
+v6 & final: v5 or v3 by $d$ & \textbf{9.497} & \textbf{13.3\x} & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_versions.png}
+\caption{Median time per call at the timing size, with speedup over v0. Hollow markers are attempts that were slower
+than the version they started from.}
+\label{fig:versions}
+\end{figure}
+
+\subsection{v1: Shared-Memory Tiling}
+\emph{Hypothesis:} the naive $QK^\top$ issues two global loads per FMA, so load throughput limits it. $16\times16$
+tiles reuse each load 16 times~\cite{pmpp}. \emph{Result:} $QK^\top$ went from 95.44 to 27.08~ms (3.5\x), and the
+whole call from 126.30 to 61.86~ms (2.04\x). Nsight Compute confirms the cause: the naive kernel's warps wait on the
+load/store queue (lg\_throttle stall 156.8 warps per issue), with the FMA pipe 1.9\% busy. The PV product, however,
+became slower (21.82 to 26.13~ms; see Section~\ref{sec:miss}).
+
+\subsection{v2: Kernel Fusion with an Online Softmax}
+\emph{Hypothesis:} after v1, the round trips of $S$ and $P$ through DRAM dominate (the softmax alone runs at 92\% of
+DRAM peak). One fused kernel with a running row maximum and sum~\cite{milakov2018,dao2022} removes all $N^2$ traffic
+and two kernel launches. \emph{Result:} 61.86 to 9.443~ms (6.55\x). DRAM traffic per call (measured at $N=2048$) drops
+from 637~MB to 16.8~MB, about the size of $Q$, $K$ and $V$. Memory use falls from $O(N^2)$ to $O(Nd)$. Each thread
+owns one query row and keeps $q$ and $o$ in registers, while blocks stage tiles of $K$ and $V$ in shared memory.
+
+\subsection{v3: Register Micro-Tiles (a Miss)}
+\emph{Hypothesis:} 64-row blocks in which each thread computes $4\times4$ register tiles of $S$ and $O$ (thread
+coarsening, Chapter~6) reuse each shared-memory value four times, so they need fewer loads per FMA. \emph{Result:}
+slower, 9.443 to 11.903~ms. The scalar, padded shared-memory loads give 3.5 FMAs per load, worse than v2's 4.6,
+because v2's broadcast loads compile to 128-bit loads. MIO-throttle stalls rose from 0.02 to 0.63. With 67~KB of
+shared memory per block, only one block fits on an SM.
+
+\subsection{v4: Occupancy (a Miss)}
+\emph{Hypothesis:} v3 runs at 17\% occupancy and cannot hide latency, so halving the key tile to fit two blocks per SM
+should help (Chapter~4). \emph{Result:} no gain (11.903 to 12.053~ms). Achieved occupancy did rise, from 16.7\% to
+30.4\%, but MIO-throttle stalls rose from 0.63 to 2.34: the extra warps queue on the same shared-memory pipe.
+Occupancy was not the limiter.
+
+\subsection{v5: Instruction-Level Parallelism (Partial)}
+\emph{Hypothesis:} v2's top stall is \emph{wait} (1.38). Each 64-term dot product is one chain of dependent FMAs, and
+each scheduler has only three warps to hide it, so four independent partial sums should remove the stall.
+\emph{Result:} the wait stall fell to 0.53, as predicted, but the short-scoreboard stall (waiting for shared-memory
+data) rose from 1.14 to 2.04. The time went from 9.443 to 9.289~ms, which is within noise: the bottleneck moved
+instead of disappearing.
+
+\subsection{v6: The Final Version, Chosen by Head Dimension}
+At $d=128$ the row-wise kernel needs $q[128]$ and $o[128]$ in registers. It hits 255 registers and spills 136~B,
+while v3 uses 80 registers and does not spill. v6 therefore runs v5 for $d\le64$ and v3 for $d>64$. At $d=128$ this
+gives 24.11~ms against 36.48~ms for v5 (1.51\x).
+
+\subsection{Scaling with Sequence Length}
+Fig.~\ref{fig:sweep} shows that every version scales as $N^2$. v6's speedup over v0 is 6.7\x, 10.3\x, 11.5\x, 13.6\x{}
+and 13.5\x{} for $N=512$ to 8192, and 9.8\x{} at $d=128$ (235.6 to 24.1~ms). At $d=64$, v5 and v6 run the same kernel
+and measure 9.29 and 9.50~ms. That 2\% gap is the noise between back-to-back runs of identical code, so differences
+of that size among v2, v5 and v6 are not real.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_sweep.png}
+\caption{Sequence-length sweep ($B{=}2$, $H{=}8$, $d{=}64$; median of 10 runs). All versions scale as $N^2$; the gap is a
+constant factor that grows from 6.7\x{} at $N=512$ to 13.5\x{} at $N=8192$.}
+\label{fig:sweep}
+\end{figure}
+
