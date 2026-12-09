@@ -83,9 +83,11 @@ python3 scripts/plots.py results/bench_<id>      # report/fig_versions.png, repo
 
 Each job builds its own copy in node-local scratch, so the jobs can run at the same time and no
 binary is written into the repository. Each job records the modules, `nvidia-smi`, the GPU
-topology and the SHA-256 of every source file next to its logs. `src/*`, `Makefile` and `slurm/*` in this
-repository match those hashes. `scripts/summarize.py` was edited after the jobs, to change only its table formatting. It only reads the
-logs, so the measurements do not depend on it.
+topology and the SHA-256 of every source file next to its logs. `Makefile`, `slurm/*` and every file in `src/`
+except `src/fused.cu` match those hashes. `src/fused.cu` differs only in one comment, the report section it cites,
+corrected after the jobs without changing the line count. `scripts/summarize.py` was edited after the jobs, to change
+its table formatting and to give the per-kernel stage times as the median of the three rounds instead of round 1.
+It only reads the logs, so the measurements do not depend on it.
 
 ## The versions
 

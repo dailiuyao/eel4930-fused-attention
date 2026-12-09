@@ -84,14 +84,14 @@ Sources: `results/check_54757213`, `results/bench_54757214`, `results/mgpu_54757
 | v5 | 9.258 / 9.310 / 9.289 | **9.289** | 9.144–9.365 | 7.40 | 24% | 13.6x | 1.30x |
 | v6 | 9.497 / 9.416 / 9.503 | **9.497** | 9.403–9.517 | 7.24 | 24% | 13.3x | 0.98x |
 
-Stage breakdown of the unfused versions (round 1, median ms):
+Stage breakdown of the unfused versions (round medians, then their median, ms):
 
-- v0 scores: 95.4388
-- v0 softmax: 9.1510
-- v0 pv: 21.8239
-- v1 scores: 27.0797
-- v1 softmax: 9.1331
-- v1 pv: 26.1284
+- v0 scores: 95.439 / 96.123 / 96.430 -> **96.123**
+- v0 softmax: 9.151 / 9.149 / 9.144 -> **9.149**
+- v0 pv: 21.824 / 21.788 / 22.008 -> **21.824**
+- v1 scores: 27.080 / 27.142 / 27.152 -> **27.142**
+- v1 softmax: 9.133 / 9.132 / 9.129 -> **9.132**
+- v1 pv: 26.128 / 26.169 / 26.120 -> **26.128**
 
 ## 4. End-to-end (pinned host buffers; H2D of Q, K, V + kernel + D2H of O)
 

@@ -13,7 +13,7 @@
 //       scheduler (168 registers per thread) the 4-cycle FMA latency is not hidden.
 //   v6  final version: v5 for d <= 64, v3 for d > 64. At d = 128 the row-wise kernel needs
 //       q[128] and o[128] in registers and spills (255 registers), while the 2D-tiled kernel
-//       keeps 80 registers; the timings in results/ show the switch (README, report sec. 4).
+//       keeps 80 registers; the timings in results/ show the switch (README, report Sec. III-F).
 //
 // The head dimension is a template parameter D (64 or 128). Any runtime d <= D works: columns
 // beyond d are zero-padded on load and skipped on store.

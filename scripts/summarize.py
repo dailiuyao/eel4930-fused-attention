@@ -161,9 +161,13 @@ def bench_section(bdir):
                   f"{lo:.3f}–{hi:.3f} | {tf:.2f} | {tf / PEAK_TFLOPS:.0%} | {med['v0'] / med[v]:.1f}x | {sp_prev} |")
         prev = v
     md.append("")
-    md += ["Stage breakdown of the unfused versions (round 1, median ms):", ""]
-    for s in lines(rounds[0], "STAGE"):
-        md.append(f"- {s['version']} {s['stage']}: {s['median_ms']}")
+    md += ["Stage breakdown of the unfused versions (round medians, then their median, ms):", ""]
+    stages = {}
+    for f in rounds:
+        for s in lines(f, "STAGE"):
+            stages.setdefault((s["version"], s["stage"]), []).append(float(s["median_ms"]))
+    for (v, st), ms in stages.items():
+        md.append(f"- {v} {st}: {' / '.join('%.3f' % x for x in ms)} -> **{statistics.median(ms):.3f}**")
     md.append("")
 
     # End-to-end.

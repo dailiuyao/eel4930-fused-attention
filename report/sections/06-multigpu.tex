@@ -27,5 +27,6 @@ v5, 8192, 16+16 & 71.87$\rightarrow$35.56 & 101\% & 80.63$\rightarrow$40.84 & 99
 Scaling is near-linear because nothing is exchanged between GPUs, and the copy share (shown for one GPU) changes by
 at most two points at two GPUs because each GPU uses its own link. The two-GPU time is the slower of two GPUs that are
 power-capped independently: the interquartile range of v6 is 4.61--5.06~ms on two GPUs against 8.95--9.14~ms on one.
-That accounts for the 90--96\% spread at the timing size. On four times the work, the efficiency is 101\%.
+That accounts for the 90--96\% spread at the timing size. On eight times the work ($B{=}2$, $H{=}16$, $N{=}8192$: 549.8 against
+68.7~GFLOP), the efficiency is 101\%.
 
